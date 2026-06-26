@@ -1,0 +1,649 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Forge Is a Product — AINE Day 1</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@4.6.1/dist/reveal.css" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@4.6.1/dist/theme/black.css" />
+  <style>
+    /* ── WWT / AINE brand tokens ───────────────────────────── */
+    :root {
+      --wwt-navy:   #003865;
+      --wwt-blue:   #00a3e0;
+      --wwt-red:    #e31837;
+      --wwt-white:  #ffffff;
+      --wwt-gray:   #c8cdd3;
+      --wwt-muted:  #6b7280;
+      --wwt-dark:   #0a1628;
+      --wwt-card:   rgba(255,255,255,0.04);
+      --wwt-border: rgba(255,255,255,0.09);
+    }
+
+    /* ── Reveal base overrides ─────────────────────────────── */
+    .reveal-viewport { background: var(--wwt-dark); }
+
+    .reveal .slides section {
+      text-align: left;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", sans-serif;
+    }
+
+    .reveal h1 {
+      font-size: 2.1em;
+      color: var(--wwt-white);
+      line-height: 1.15;
+      text-transform: none;
+      letter-spacing: -0.02em;
+    }
+
+    .reveal h2 {
+      font-size: 1.55em;
+      color: var(--wwt-white);
+      text-transform: none;
+      letter-spacing: -0.01em;
+      border-bottom: 2px solid var(--wwt-red);
+      padding-bottom: 0.25em;
+      margin-bottom: 0.55em;
+    }
+
+    .reveal h3 {
+      font-size: 0.88em;
+      color: var(--wwt-blue);
+      text-transform: none;
+      letter-spacing: 0;
+      margin-bottom: 0.35em;
+    }
+
+    .reveal p, .reveal li {
+      font-size: 0.82em;
+      color: var(--wwt-gray);
+      line-height: 1.65;
+    }
+
+    .reveal ul { list-style: none; padding: 0; }
+    .reveal ul li::before { content: "→ "; color: var(--wwt-blue); }
+
+    /* ── Utility classes ───────────────────────────────────── */
+    .accent  { color: var(--wwt-red);  }
+    .blue    { color: var(--wwt-blue); }
+    .white   { color: var(--wwt-white);}
+    .muted   { color: var(--wwt-muted);}
+
+    .slide-label {
+      font-size: 0.48em;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--wwt-blue);
+      margin-bottom: 0.4em;
+    }
+
+    /* ── Layout helpers ────────────────────────────────────── */
+    .cols-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.2em;
+      margin-top: 0.4em;
+    }
+
+    .cols-3 {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 1em;
+      margin-top: 0.6em;
+    }
+
+    /* ── Card ──────────────────────────────────────────────── */
+    .card {
+      background: var(--wwt-card);
+      border: 1px solid var(--wwt-border);
+      border-radius: 10px;
+      padding: 1.1em 1.2em;
+    }
+
+    .card.blue-border { border-color: rgba(0,163,224,0.4); background: rgba(0,163,224,0.06); }
+    .card.red-border  { border-color: rgba(227,24,55,0.4);  background: rgba(227,24,55,0.05);  }
+
+    /* ── Callout ───────────────────────────────────────────── */
+    .callout {
+      background: rgba(227,24,55,0.07);
+      border: 1px solid rgba(227,24,55,0.35);
+      border-left: 4px solid var(--wwt-red);
+      border-radius: 8px;
+      padding: 0.75em 1.1em;
+      margin: 0.7em 0;
+    }
+    .callout p { color: var(--wwt-white) !important; font-style: italic; font-size: 0.85em !important; }
+
+    /* ── Facilitator note ──────────────────────────────────── */
+    .fac-note {
+      background: rgba(0,163,224,0.07);
+      border: 1px solid rgba(0,163,224,0.25);
+      border-radius: 6px;
+      padding: 0.5em 0.9em;
+      margin-top: 0.8em;
+    }
+    .fac-note p {
+      font-size: 0.6em !important;
+      color: var(--wwt-blue) !important;
+    }
+    .fac-note p::before { content: "🎙 Facilitator: "; font-weight: 700; }
+
+    /* ── Tag / badge ───────────────────────────────────────── */
+    .tag {
+      display: inline-block;
+      border-radius: 4px;
+      padding: 0.15em 0.65em;
+      font-size: 0.46em;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      vertical-align: middle;
+    }
+    .tag-red  { background: rgba(227,24,55,0.15); border: 1px solid rgba(227,24,55,0.4); color: var(--wwt-red); }
+    .tag-blue { background: rgba(0,163,224,0.15); border: 1px solid rgba(0,163,224,0.4); color: var(--wwt-blue); }
+
+    /* ── Numbered question list ────────────────────────────── */
+    .q-list { list-style: none; padding: 0; margin-top: 0.5em; }
+    .q-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.75em;
+      margin-bottom: 0.85em;
+    }
+    .q-list li::before { content: none; }
+    .q-num {
+      flex-shrink: 0;
+      width: 1.6em; height: 1.6em;
+      border-radius: 50%;
+      background: var(--wwt-red);
+      color: #fff;
+      font-size: 0.72em;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-top: 0.1em;
+    }
+
+    /* ── Criteria grid ─────────────────────────────────────── */
+    .criteria-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.75em;
+      margin-top: 0.5em;
+    }
+    .criterion {
+      background: var(--wwt-card);
+      border: 1px solid var(--wwt-border);
+      border-left: 3px solid var(--wwt-blue);
+      border-radius: 8px;
+      padding: 0.75em 0.9em;
+    }
+    .criterion h4 {
+      color: var(--wwt-white);
+      font-size: 0.78em;
+      font-weight: 600;
+      margin-bottom: 0.3em;
+      margin-top: 0;
+    }
+    .criterion p { font-size: 0.63em !important; color: #8a95a3 !important; margin: 0; }
+
+    /* ── Steps list ────────────────────────────────────────── */
+    .steps { list-style: none; padding: 0; margin-top: 0.5em; }
+    .step  { display: flex; align-items: flex-start; gap: 0.8em; margin-bottom: 0.65em; }
+    .step::before { content: none; }
+    .step-num {
+      flex-shrink: 0;
+      width: 1.6em; height: 1.6em;
+      border-radius: 50%;
+      border: 2px solid var(--wwt-blue);
+      color: var(--wwt-blue);
+      font-size: 0.72em;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .step-body { font-size: 0.8em; color: var(--wwt-gray); line-height: 1.55; }
+    .step-body strong { color: var(--wwt-white); }
+
+    /* ── Mini icon row ─────────────────────────────────────── */
+    .icon-row {
+      display: flex;
+      justify-content: center;
+      gap: 2.5em;
+      margin-top: 1.2em;
+      flex-wrap: wrap;
+    }
+    .icon-item { text-align: center; }
+    .icon-item .icon  { font-size: 1.6em; }
+    .icon-item .label { font-size: 0.52em; color: var(--wwt-muted); margin-top: 0.4em; line-height: 1.4; }
+
+    /* ── App mockup — rough ────────────────────────────────── */
+    .mock {
+      border-radius: 8px;
+      overflow: hidden;
+      font-family: monospace;
+      font-size: 0.58em;
+      line-height: 1.4;
+    }
+    .mock-bar {
+      background: #2a2a2a;
+      padding: 0.4em 0.8em;
+      display: flex;
+      gap: 0.4em;
+      align-items: center;
+    }
+    .dot { width: 7px; height: 7px; border-radius: 50%; flex-shrink: 0; }
+
+    /* rough body */
+    .mock-rough { background: #1c1c1c; }
+    .mock-rough .body { padding: 0.75em; }
+    .mock-rough h5 { color: #ccc; font-size: 1em; margin: 0 0 0.5em; font-weight: normal; }
+    .mock-rough .field {
+      background: #2e2e2e;
+      border: 1px solid #444;
+      color: #bbb;
+      padding: 0.3em 0.5em;
+      width: 100%;
+      display: block;
+      margin-bottom: 0.35em;
+      border-radius: 2px;
+      font-size: 0.9em;
+    }
+    .mock-rough .btn {
+      background: #555;
+      color: #fff;
+      border: none;
+      padding: 0.3em 0.7em;
+      font-size: 0.9em;
+      border-radius: 2px;
+    }
+    .mock-rough .output {
+      background: #111;
+      border: 1px solid #333;
+      color: #777;
+      padding: 0.5em;
+      margin-top: 0.5em;
+      min-height: 2.5em;
+      font-size: 0.8em;
+    }
+
+    /* polished body */
+    .mock-polished { background: #0f172a; }
+    .mock-polished .top-nav {
+      background: #0f172a;
+      border-bottom: 1px solid rgba(255,255,255,0.07);
+      padding: 0.55em 0.9em;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .mock-polished .brand { color: #60a5fa; font-weight: 700; font-size: 1em; }
+    .mock-polished .avatar {
+      width: 20px; height: 20px; border-radius: 50%;
+      background: linear-gradient(135deg, #60a5fa, #a78bfa);
+    }
+    .mock-polished .body { padding: 0.75em 0.9em; }
+    .mock-polished .repo-chip {
+      background: rgba(96,165,250,0.1);
+      border: 1px solid rgba(96,165,250,0.25);
+      border-radius: 5px;
+      padding: 0.2em 0.5em;
+      color: #60a5fa;
+      font-size: 0.75em;
+      display: inline-block;
+      margin-bottom: 0.5em;
+    }
+    .mock-polished .composer {
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 9px;
+      padding: 0.45em 0.7em;
+      color: #64748b;
+      font-size: 0.82em;
+      margin-bottom: 0.4em;
+    }
+    .mock-polished .pills { display: flex; gap: 0.3em; }
+    .mock-polished .pill {
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(255,255,255,0.09);
+      border-radius: 20px;
+      padding: 0.15em 0.5em;
+      color: #64748b;
+      font-size: 0.7em;
+    }
+    .mock-polished .pill.on {
+      background: rgba(96,165,250,0.15);
+      border-color: #60a5fa;
+      color: #60a5fa;
+    }
+
+    /* caption under mockup */
+    .mock-caption {
+      font-size: 0.54em;
+      color: var(--wwt-muted);
+      margin-top: 0.4em;
+      text-align: center;
+    }
+
+    /* ── Title slide specifics ─────────────────────────────── */
+    .title-kicker {
+      display: inline-block;
+      background: rgba(227,24,55,0.12);
+      border: 1px solid rgba(227,24,55,0.4);
+      border-radius: 4px;
+      padding: 0.15em 0.65em;
+      color: var(--wwt-red);
+      font-size: 0.44em;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      margin-bottom: 0.5em;
+    }
+    .title-byline {
+      color: #5a6880;
+      font-size: 0.42em;
+      margin-top: 1.2em;
+    }
+  </style>
+</head>
+<body>
+<div class="reveal">
+  <div class="slides">
+
+    <!-- ══════════════════════════════════════════════════════
+         SLIDE 1 · Title
+    ══════════════════════════════════════════════════════ -->
+    <section>
+      <div class="title-kicker">AINE Day 1 · Product + UX Module</div>
+      <h1>Forge Is a<br><span class="accent">Product</span></h1>
+      <p style="font-size:0.95em; color:#8a95a3; margin-top:0.4em; max-width:70%;">
+        Why what you build matters as much as how you build it.
+      </p>
+      <div class="title-byline">AI-Native Engineering Bootcamp &nbsp;·&nbsp; 2026</div>
+    </section>
+
+    <!-- ══════════════════════════════════════════════════════
+         SLIDE 2 · The Gap
+    ══════════════════════════════════════════════════════ -->
+    <section>
+      <div class="slide-label">The Mindset Shift</div>
+      <h2>Two Ways to Complete Forge</h2>
+      <div class="cols-2">
+        <div class="card">
+          <h3>The Engineer's Finish Line</h3>
+          <ul>
+            <li>All spec requirements met</li>
+            <li>Tests pass, CI is green</li>
+            <li>Agent loop works end-to-end</li>
+            <li>Code is clean and reviewed</li>
+          </ul>
+          <p style="margin-top:0.75em; font-size:0.7em; color: var(--wwt-muted);">✓ Technically complete</p>
+        </div>
+        <div class="card blue-border">
+          <h3>Actually Done</h3>
+          <ul>
+            <li>All of the above, plus&hellip;</li>
+            <li>A new user gets it in 10 seconds</li>
+            <li>Every UI decision feels intentional</li>
+            <li>You'd demo it to a customer</li>
+          </ul>
+          <p style="margin-top:0.75em; font-size:0.7em; color: var(--wwt-blue);">✓ A product</p>
+        </div>
+      </div>
+      <div class="callout">
+        <p>The eval checks both. "It works" is the floor — not the ceiling.</p>
+      </div>
+    </section>
+
+    <!-- ══════════════════════════════════════════════════════
+         SLIDE 3 · Visual Comparison
+    ══════════════════════════════════════════════════════ -->
+    <section>
+      <div class="slide-label">See the Difference</div>
+      <h2>Same Features. Different Products.</h2>
+      <div class="cols-2">
+
+        <!-- Rough mockup -->
+        <div>
+          <p style="font-size:0.62em; color:var(--wwt-muted); margin-bottom:0.4em; text-align:center;">Technically complete</p>
+          <div class="mock mock-rough">
+            <div class="mock-bar">
+              <div class="dot" style="background:#ff5f57"></div>
+              <div class="dot" style="background:#ffbd2e"></div>
+              <div class="dot" style="background:#28c840"></div>
+            </div>
+            <div class="body">
+              <h5>Forge</h5>
+              <div class="field">Enter your prompt here...</div>
+              <div class="field">repo: my-project</div>
+              <button class="btn">Submit</button>
+              <div class="output">output will appear here</div>
+            </div>
+          </div>
+          <div class="mock-caption">Default styles &nbsp;·&nbsp; No hierarchy &nbsp;·&nbsp; No context</div>
+        </div>
+
+        <!-- Polished mockup -->
+        <div>
+          <p style="font-size:0.62em; color:var(--wwt-blue); margin-bottom:0.4em; text-align:center;">Actually done</p>
+          <div class="mock mock-polished">
+            <div class="mock-bar" style="background:#0f172a; border-bottom:1px solid rgba(255,255,255,0.06);">
+              <div class="dot" style="background:#ff5f57"></div>
+              <div class="dot" style="background:#ffbd2e"></div>
+              <div class="dot" style="background:#28c840"></div>
+            </div>
+            <div class="top-nav">
+              <span class="brand">⬡ Forge</span>
+              <div class="avatar"></div>
+            </div>
+            <div class="body">
+              <span class="repo-chip">◆ my-project &nbsp;·&nbsp; main</span>
+              <div class="composer">Describe what you'd like to build or fix&hellip;</div>
+              <div class="pills">
+                <span class="pill on">● Ask</span>
+                <span class="pill">Code</span>
+                <span class="pill">Review</span>
+              </div>
+            </div>
+          </div>
+          <div class="mock-caption" style="color:#60a5fa;">Clear identity &nbsp;·&nbsp; Intentional layout &nbsp;·&nbsp; Feels like a tool</div>
+        </div>
+
+      </div>
+      <div class="fac-note">
+        <p>Pull up 2 real Forge apps from previous cohorts — let participants react before you explain anything.</p>
+      </div>
+    </section>
+
+    <!-- ══════════════════════════════════════════════════════
+         SLIDE 4 · The Explicit Requirement
+    ══════════════════════════════════════════════════════ -->
+    <section>
+      <div class="slide-label">This Is Now in the Spec</div>
+      <h2>An Explicit Requirement</h2>
+      <div class="callout" style="border-left-color: var(--wwt-red); margin-bottom:0.9em;">
+        <p style="font-size:0.95em !important; font-weight:500;">"Forge should be an app you'd actually want to use."</p>
+      </div>
+      <div class="cols-2">
+        <div class="card">
+          <h3>What this means</h3>
+          <ul>
+            <li>Product quality is graded — not optional polish</li>
+            <li>&sim;20% of your total eval score</li>
+            <li>Day 4 includes a UX peer review before final eval</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>What this doesn't mean</h3>
+          <ul>
+            <li>You don't need a design background</li>
+            <li>You don't need to build a design system</li>
+            <li>Thoughtful defaults beat elaborate styling</li>
+          </ul>
+        </div>
+      </div>
+      <p style="margin-top:0.75em; font-size:0.65em; color:var(--wwt-muted);">
+        The engineering spec is unchanged — this is additive. Both criteria apply at eval time.
+      </p>
+    </section>
+
+    <!-- ══════════════════════════════════════════════════════
+         SLIDE 5 · Claude Design
+    ══════════════════════════════════════════════════════ -->
+    <section>
+      <div class="slide-label">Your Tool</div>
+      <h2>Use AI for Design, Not Just Code</h2>
+      <p style="margin-bottom:0.75em;">
+        Claude can design UI as fluently as it writes code — and you should use it <em style="color:var(--wwt-white);">before</em> you commit to a layout.
+      </p>
+      <ul class="steps">
+        <li class="step">
+          <div class="step-num">1</div>
+          <div class="step-body">
+            <strong>Describe your user and their goal</strong><br>
+            "My user is an engineer who wants to ask their codebase a question and see a diff."
+          </div>
+        </li>
+        <li class="step">
+          <div class="step-num">2</div>
+          <div class="step-body">
+            <strong>Ask Claude to generate a UI concept</strong><br>
+            "Design a minimal dark-themed web UI for this. Prioritize the composer input and output area."
+          </div>
+        </li>
+        <li class="step">
+          <div class="step-num">3</div>
+          <div class="step-body">
+            <strong>Iterate before you build anything</strong><br>
+            Changing a design in Claude costs nothing. Changing it after three days of implementation costs a lot.
+          </div>
+        </li>
+      </ul>
+      <div class="fac-note">
+        <p>Live demo: open Claude, paste step 2 prompt, show the result. Takes 90 seconds and lands better than any slide.</p>
+      </div>
+    </section>
+
+    <!-- ══════════════════════════════════════════════════════
+         SLIDE 6 · Three Questions
+    ══════════════════════════════════════════════════════ -->
+    <section>
+      <div class="slide-label">Return to These All Week</div>
+      <h2>Three Questions</h2>
+      <p style="margin-bottom:0.65em;">Ask these at the end of every build session. If any answer is "no" — that's where to spend the next hour.</p>
+      <ul class="q-list">
+        <li>
+          <div class="q-num">1</div>
+          <span>
+            Can a <strong class="white">non-technical user</strong> understand what this does in 10 seconds
+            — without you explaining it?
+          </span>
+        </li>
+        <li>
+          <div class="q-num">2</div>
+          <span>
+            Does every UI choice feel <strong class="white">intentional</strong>
+            — or did you just accept whatever the default was?
+          </span>
+        </li>
+        <li>
+          <div class="q-num">3</div>
+          <span>
+            Would you <strong class="white">demo this to a customer</strong> today,
+            as-is, without apologizing for anything?
+          </span>
+        </li>
+      </ul>
+      <p style="margin-top:0.5em; font-size:0.62em; color:var(--wwt-muted);">
+        These three questions are also your Day 4 peer-review checklist.
+      </p>
+    </section>
+
+    <!-- ══════════════════════════════════════════════════════
+         SLIDE 7 · Eval Rubric
+    ══════════════════════════════════════════════════════ -->
+    <section>
+      <div class="slide-label">What Gets Graded</div>
+      <h2>
+        Product + UX Eval Criteria
+        <span class="tag tag-red" style="margin-left:0.5em;">&sim;20% of total score</span>
+      </h2>
+      <div class="criteria-grid">
+        <div class="criterion">
+          <h4>Visual Polish</h4>
+          <p>Consistent layout, readable typography, intentional color — not default browser or framework styles left unstyled.</p>
+        </div>
+        <div class="criterion">
+          <h4>UX Clarity</h4>
+          <p>A non-technical user can understand the purpose and navigate the app in under 30 seconds without assistance.</p>
+        </div>
+        <div class="criterion">
+          <h4>Product Intentionality</h4>
+          <p>Clear target use case; features serve a user need, not just the spec. Decisions feel made, not defaulted to.</p>
+        </div>
+        <div class="criterion">
+          <h4>First Impression</h4>
+          <p>Honest gut check — would you demo this to a customer, or hide it behind the technical architecture?</p>
+        </div>
+      </div>
+      <p style="margin-top:0.6em; font-size:0.6em; color:var(--wwt-muted);">
+        The same AI evaluator scores this alongside the engineering criteria. The full rubric is in your eval spec.
+      </p>
+    </section>
+
+    <!-- ══════════════════════════════════════════════════════
+         SLIDE 8 · Closing
+    ══════════════════════════════════════════════════════ -->
+    <section style="text-align:center;">
+      <div class="slide-label" style="text-align:center;">The Arc</div>
+      <h2 style="border:none; text-align:center; font-size:1.75em;">
+        Build something you'd be<br><span class="accent">proud to demo.</span>
+      </h2>
+      <p style="max-width:68%; margin: 0.6em auto 0; text-align:center; font-size:0.82em; color:#8a95a3;">
+        The engineering challenge is the same as it's always been.
+        This week, product quality is part of the grade too.
+      </p>
+      <div class="icon-row">
+        <div class="icon-item">
+          <div class="icon">🎨</div>
+          <div class="label">Claude Design<br><span class="blue">Start today</span></div>
+        </div>
+        <div class="icon-item">
+          <div class="icon">📋</div>
+          <div class="label">Product Eval Rubric<br><span class="blue">In your spec</span></div>
+        </div>
+        <div class="icon-item">
+          <div class="icon">👥</div>
+          <div class="label">UX Peer Review<br><span class="blue">Day 4</span></div>
+        </div>
+        <div class="icon-item">
+          <div class="icon">❓</div>
+          <div class="label">3 Questions<br><span class="blue">Return daily</span></div>
+        </div>
+      </div>
+    </section>
+
+  </div><!-- /.slides -->
+</div><!-- /.reveal -->
+
+<script src="https://cdn.jsdelivr.net/npm/reveal.js@4.6.1/dist/reveal.js"></script>
+<script>
+  Reveal.initialize({
+    hash:            true,
+    slideNumber:     'c/t',
+    controls:        true,
+    progress:        true,
+    transition:      'fade',
+    transitionSpeed: 'fast',
+    center:          false,
+    width:           1280,
+    height:          720,
+    margin:          0.07,
+    plugins:         []
+  });
+</script>
+</body>
+</html>
